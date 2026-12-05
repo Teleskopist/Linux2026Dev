@@ -1,0 +1,42 @@
+# Compiled C/C++ files
+*.o
+*.a
+*.so
+*.so.*
+*.out
+
+# Debugging and tracing files
+*.log
+*.trace
+core
+core.*
+
+# Temporary files and directories
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+*~
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Build directories
+build/
+BUILD/
+BUILDROOT/
+
+# Homework 04 - Hasher
+/04_Hasher/prog
+/04_Hasher/kurdyukov
+/04_Hasher/kurdyukov-2025/
+
+# Homework 05 - Debugging
+/05_Debugging/range
+/05_Debugging/range-1.0/
+
+# Homework 06 - Tracing
+/06_Tracing/move
+/06_Tracing/move-1.0/
