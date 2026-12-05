@@ -1,0 +1,40 @@
+# Move and SafeMove
+
+Homework 06 — System call tracing
+
+## Description
+
+The move utility copies the contents of a source file to a destination file and removes the source after successful copying.
+
+The program checks for errors during file operations, returns distinct exit codes and attempts to preserve the source file if an operation fails.
+
+The libprotect.so shared library intercepts the remove() function and prevents deletion of files whose names contain the substring PROTECT.
+
+The safemove script launches move with the protection library loaded using LD_PRELOAD.
+
+## Building
+
+    make
+
+## Testing
+
+    make test
+
+The tests use strace error injection to simulate system call failures and verify exit codes, file existence and file contents.
+
+Additional tests verify file protection using LD_PRELOAD.
+
+## Usage
+
+    ./move input.txt output.txt
+    ./safemove input.txt output.txt
+
+## Cleaning
+
+    make clean
+
+## Limitations
+
+The utility is intended for ordinary files. Different paths referring to the same underlying file are not detected.
+
+The protection library intercepts remove() and does not provide system-wide file protection.

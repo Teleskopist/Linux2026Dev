@@ -1,0 +1,6 @@
+#!/bin/sh
+
+DIR=$(dirname "$(readlink -f "$0")")
+LIB="$DIR/libprotect.so"
+
+exec env LD_PRELOAD="$LIB" "$DIR/move" "$@"
