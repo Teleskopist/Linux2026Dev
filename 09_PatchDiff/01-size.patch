@@ -1,0 +1,49 @@
+--- maze.c	2026-12-13 18:35:32.829271041 +0300
++++ maze1.c	2026-12-13 18:51:50.086313146 +0300
+@@ -1,6 +1,7 @@
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <time.h>
++#include <errno.h>
+ 
+ typedef struct {
+     int x;
+@@ -69,10 +70,36 @@
+     }
+ }
+ 
+-int main(void) {
++int parse_size(const char *arg) {
++    char *end;
++    errno = 0;
++
++    long size = strtol(arg, &end, 10);
++
++    if (errno == ERANGE || end == arg || *end != '\0' ||
++        size < 1 || size > 256) {
++        return 0;
++    }
++
++    return (int)size;
++}
++
++int main(int argc, char *argv[]) {
++    if (argc != 2) {
++        fprintf(stderr, "Usage: %s <size>\n", argv[0]);
++        return 1;
++    }
++
++    int size = parse_size(argv[1]);
++
++    if (size == 0) {
++        fprintf(stderr, "Invalid maze size\n");
++        return 1;
++    }
++
+     srand((unsigned)time(NULL));
+ 
+-    generate_maze(6);
++    generate_maze(size);
+ 
+     return 0;
+ }

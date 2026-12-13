@@ -1,0 +1,86 @@
+--- maze1.c	2026-12-13 18:51:50.086313146 +0300
++++ maze2.c	2026-12-13 19:07:32.243541109 +0300
+@@ -2,13 +2,14 @@
+ #include <stdlib.h>
+ #include <time.h>
+ #include <errno.h>
++#include <string.h>
+ 
+ typedef struct {
+     int x;
+     int y;
+ } Cell;
+ 
+-void generate_maze(int size) {
++void generate_maze(int size, char passage, char wall) {
+     int width = 2 * size + 1;
+ 
+     char maze[width][width];
+@@ -21,12 +22,12 @@
+ 
+     for (int y = 0; y < width; y++) {
+         for (int x = 0; x < width; x++) {
+-            maze[y][x] = '#';
++            maze[y][x] = wall;
+         }
+     }
+ 
+     stack[top++] = (Cell){1, 1};
+-    maze[1][1] = '.';
++    maze[1][1] = passage;
+ 
+     while (top > 0) {
+         Cell current = stack[top - 1];
+@@ -40,7 +41,7 @@
+ 
+             if (nx > 0 && nx < width - 1 &&
+                 ny > 0 && ny < width - 1 &&
+-                maze[ny][nx] == '#') {
++                maze[ny][nx] == wall) {
+                 neighbors[count++] = (Cell){nx, ny};
+             }
+         }
+@@ -55,8 +56,8 @@
+         int wx = (current.x + next.x) / 2;
+         int wy = (current.y + next.y) / 2;
+ 
+-        maze[wy][wx] = '.';
+-        maze[next.y][next.x] = '.';
++        maze[wy][wx] = passage;
++        maze[next.y][next.x] = passage;
+ 
+         stack[top++] = next;
+     }
+@@ -85,12 +86,20 @@
+ }
+ 
+ int main(int argc, char *argv[]) {
+-    if (argc != 2) {
+-        fprintf(stderr, "Usage: %s <size>\n", argv[0]);
++    if (argc != 3) {
++        fprintf(stderr, "Usage: %s <symbols> <size>\n", argv[0]);
+         return 1;
+     }
+ 
+-    int size = parse_size(argv[1]);
++    if (strlen(argv[1]) != 2 || argv[1][0] == argv[1][1]) {
++        fprintf(stderr, "Expected two different characters\n");
++        return 1;
++    }
++
++    char passage = argv[1][0];
++    char wall = argv[1][1];
++
++    int size = parse_size(argv[2]);
+ 
+     if (size == 0) {
+         fprintf(stderr, "Invalid maze size\n");
+@@ -99,7 +108,7 @@
+ 
+     srand((unsigned)time(NULL));
+ 
+-    generate_maze(size);
++    generate_maze(size, passage, wall);
+ 
+     return 0;
+ }

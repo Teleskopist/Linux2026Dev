@@ -1,0 +1,72 @@
+--- maze2.c	2026-12-13 19:07:32.243541109 +0300
++++ maze3.c	2026-12-13 19:13:00.777526610 +0300
+@@ -1,8 +1,8 @@
+ #include <stdio.h>
+ #include <stdlib.h>
+-#include <time.h>
+ #include <errno.h>
+ #include <string.h>
++#include <limits.h>
+ 
+ typedef struct {
+     int x;
+@@ -85,28 +85,52 @@
+     return (int)size;
+ }
+ 
++int parse_seed(const char *arg, unsigned *seed) {
++    char *end;
++    errno = 0;
++
++    if (arg[0] < '0' || arg[0] > '9')
++        return 1;
++
++    unsigned long value = strtoul(arg, &end, 10);
++
++    if (errno == ERANGE || *end != '\0' || value > UINT_MAX)
++        return 1;
++
++    *seed = (unsigned)value;
++
++    return 0;
++}
++
+ int main(int argc, char *argv[]) {
+-    if (argc != 3) {
+-        fprintf(stderr, "Usage: %s <symbols> <size>\n", argv[0]);
++    if (argc != 4) {
++        fprintf(stderr, "Usage: %s <seed> <symbols> <size>\n", argv[0]);
++        return 1;
++    }
++
++    unsigned seed;
++
++    if (parse_seed(argv[1], &seed) != 0) {
++        fprintf(stderr, "Invalid random seed\n");
+         return 1;
+     }
+ 
+-    if (strlen(argv[1]) != 2 || argv[1][0] == argv[1][1]) {
++    if (strlen(argv[2]) != 2 || argv[2][0] == argv[2][1]) {
+         fprintf(stderr, "Expected two different characters\n");
+         return 1;
+     }
+ 
+-    char passage = argv[1][0];
+-    char wall = argv[1][1];
++    char passage = argv[2][0];
++    char wall = argv[2][1];
+ 
+-    int size = parse_size(argv[2]);
++    int size = parse_size(argv[3]);
+ 
+     if (size == 0) {
+         fprintf(stderr, "Invalid maze size\n");
+         return 1;
+     }
+ 
+-    srand((unsigned)time(NULL));
++    srand(seed);
+ 
+     generate_maze(size, passage, wall);
+ 

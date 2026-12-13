@@ -83,3 +83,15 @@ test-suite.log
 !/08_I18n/po/LINGUAS
 !/08_I18n/po/Makevars
 !/08_I18n/po/POTFILES.in
+
+# Homework 09 - Patches
+/09_PatchDiff/maze
+/09_PatchDiff/maze1
+/09_PatchDiff/maze2
+/09_PatchDiff/maze3
+/09_PatchDiff/maze1.c
+/09_PatchDiff/maze2.c
+/09_PatchDiff/maze3.c
+/09_PatchDiff/*.orig
+/09_PatchDiff/*.rej
+/09_PatchDiff/maze-1.0/
