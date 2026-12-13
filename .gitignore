@@ -95,3 +95,27 @@ test-suite.log
 /09_PatchDiff/*.orig
 /09_PatchDiff/*.rej
 /09_PatchDiff/maze-1.0/
+
+# Libtool generated files
+.libs/
+*.lo
+*.la
+libtool
+ltmain.sh
+
+# GCov generated files
+*.gcno
+*.gcda
+*.gcov
+
+# Homework 10 - Libraries and testing
+/10_LibTesting/tests
+/10_LibTesting/Makefile
+/10_LibTesting/m4/
+/10_LibTesting/compile
+/10_LibTesting/depcomp
+/10_LibTesting/install-sh
+/10_LibTesting/missing
+/10_LibTesting/config.guess
+/10_LibTesting/config.sub
+/10_LibTesting/*.trs
