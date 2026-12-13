@@ -65,3 +65,21 @@ test-suite.log
 /07_Environmental/depcomp
 /07_Environmental/install-sh
 /07_Environmental/missing
+
+# Homework 08 - Internationalization
+/08_I18n/guess
+/08_I18n/locale/
+/08_I18n/m4/
+/08_I18n/Makefile
+/08_I18n/compile
+/08_I18n/depcomp
+/08_I18n/install-sh
+/08_I18n/missing
+/08_I18n/ABOUT-NLS
+/08_I18n/po/*
+
+# Preserve translation sources
+!/08_I18n/po/ru.po
+!/08_I18n/po/LINGUAS
+!/08_I18n/po/Makevars
+!/08_I18n/po/POTFILES.in
